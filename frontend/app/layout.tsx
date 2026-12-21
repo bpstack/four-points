@@ -97,6 +97,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               {`
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
+                if (['localhost','127.0.0.1','[::1]'].indexOf(location.hostname) !== -1) window['ga-disable-${gaId}'] = true;
                 gtag('js', new Date());
                 gtag('config', '${gaId}');
               `}
